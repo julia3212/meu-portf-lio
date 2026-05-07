@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio | Julia Araujo</title>
+    
+    <style>
+        :root {
+            --preto: #0a0a0a;
+            --roxo: #8a2be2;
+            --prata: #c0c0c0;
+            --texto: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--preto);
+            color: var(--texto);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navegação */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            background: rgba(0, 0, 0, 0.9);
+            position: fixed;
+            top: 0;
+            width: 80%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--roxo);
+        }
+
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--prata); }
+        .logo span { color: var(--roxo); }
+
+        nav ul { display: flex; list-style: none; margin: 0; padding: 0; }
+        nav ul li { margin-left: 20px; }
+        nav ul li a { color: var(--prata); text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        nav ul li a:hover { color: var(--roxo); }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h1 { font-size: 3rem; margin-bottom: 10px; }
+        .highlight { color: var(--roxo); text-shadow: 0 0 15px var(--roxo); }
+
+        .hero-content p { font-size: 1.2rem; color: var(--prata); margin-bottom: 30px; }
+
+        button {
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid var(--roxo);
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background: var(--roxo);
+            box-shadow: 0 0 25px var(--roxo);
+        }
+
+        /* Seções */
+        .container { padding: 100px 10% 60px 10%; }
+        h2 { border-left: 5px solid var(--roxo); padding-left: 15px; margin-bottom: 30px; color: var(--prata); font-size: 2rem; }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #151515;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--roxo);
+            box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+        }
+
+        .card h3 { color: var(--roxo); margin-top: 0; }
+
+        /* Habilidades */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: rgba(192, 192, 192, 0.1);
+            color: var(--prata);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid var(--roxo);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: var(--roxo);
+            color: white;
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 40px; 
+            border-top: 1px solid #222; 
+            color: #666; 
+            margin-top: 50px; 
+            font-size: 0.9rem;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav { width: 100%; padding: 15px 5%; box-sizing: border-box; }
+            .hero-content h1 { font-size: 2.2rem; }
+            nav ul { display: none; } /* Simplificação para mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JULIA<span>.DEV</span></div>
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#formacao">Formação</a></li>
+            <li><a href="#habilidades">Habilidades</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Olá, eu sou <span class="highlight">Julia Araujo</span></h1>
+            <p>Desenvolvedora de Jogos | Atleta | Líder</p>
+            <button onclick="scrollParaSobre()">Ver Portfólio</button>
+        </div>
+    </header>
+
+    <section id="sobre" class="container">
+        <h2>Sobre Mim</h2>
+        <p>Tenho 15 anos e sou estudante no <strong>CEPI Abrão Manoel da Costa</strong>. Unindo a disciplina que aprendi como jogadora de vôlei com a curiosidade pela tecnologia, foco-me no desenvolvimento de soluções criativas e liderança de projetos.</p>
+    </section>
+
+    <section id="formacao" class="container">
+        <h2>Formação & Cursos</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h3>💻 Informática</h3>
+                <p>Conhecimentos avançados em sistemas e ferramentas digitais.</p>
+            </div>
+            <div class="card">
+                <h3>🎮 Dev de Jogos</h3>
+                <p>Estudando a criação de mecânicas, lógica e design de jogos.</p>
+            </div>
+            <div class="card">
+                <h3>🛠️ Manutenção</h3>
+                <p>Hardware, montagem e reparação de computadores.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="container">
+        <h2>Minhas Habilidades</h2>
+        <div class="skills-container">
+            <span class="skill-tag">Espírito de Liderança</span>
+            <span class="skill-tag">Programação em Blocos</span>
+            <span class="skill-tag">Trabalho em Equipe</span>
+            <span class="skill-tag">Estratégia de Vôlei</span>
+            <span class="skill-tag">Lógica de Programação</span>
+            <span class="skill-tag">Resolução de Problemas</span>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Julia Araujo Pereira • Desenvolvido em tons de Prata e Roxo</p>
+    </footer>
+
+    <script>
+        // Função para rolar suavemente até a seção
+        function scrollParaSobre() {
+            document.getElementById('sobre').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Efeito de animação simples nos cards ao aparecerem na tela
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(20px)";
+            card.style.transition = "0.6s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
